@@ -74,8 +74,8 @@ export default function PrivacyPage() {
           <h2 className="text-2xl font-bold text-foreground">Contact</h2>
           <p>
             For privacy questions, email us at{" "}
-            <a href="mailto:hello@aiseotools.com" className="text-secondary hover:underline">
-              hello@aiseotools.com
+            <a href="mailto:hello@seostackpick.com" className="text-secondary hover:underline">
+              hello@seostackpick.com
             </a>
             .
           </p>
