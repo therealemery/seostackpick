@@ -34,10 +34,7 @@ export const footerDetails: {
   ],
   email: "hello@seostackpick.com",
   telephone: "",
-  socials: {
-    twitter: "https://twitter.com/",
-    linkedin: "https://www.linkedin.com/",
-  },
+  socials: {},
   disclosure:
     "Disclosure: Some links on this page may be affiliate links. We may earn a commission if you purchase through these links, at no extra cost to you.",
 };
