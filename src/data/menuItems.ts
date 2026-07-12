@@ -9,8 +9,4 @@ export const menuItems: IMenuItem[] = [
     text: "Best AI SEO Tools",
     url: "/best-ai-seo-tools-2026",
   },
-  {
-    text: "Free Tool",
-    url: "/free/seo-brief-generator",
-  },
 ];
