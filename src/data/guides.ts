@@ -9,19 +9,19 @@ export const guides = [
     title: "Best Free AI SEO Tools",
     description:
       "Explore free and freemium AI SEO tools worth testing before you pay.",
-    url: "/best-ai-seo-tools-2026",
+    url: "/best-ai-seo-tools-2026#free-and-budget",
   },
   {
     title: "Best AI Keyword Research Tools",
     description:
       "Find keyword research platforms that surface opportunities faster with AI.",
-    url: "/tools",
+    url: "/best-ai-seo-tools-2026#keyword-research",
   },
   {
     title: "Best AI Content Optimization Tools",
     description:
       "See which tools help you write and optimize pages that match search intent.",
-    url: "/tools",
+    url: "/best-ai-seo-tools-2026#content-optimization",
   },
 ];
 

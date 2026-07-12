@@ -9,6 +9,13 @@ import JsonLd from "@/components/JsonLd";
 import { getToolBySlug, tools } from "@/data/tools";
 import { siteDetails } from "@/data/siteDetails";
 import {
+  awards,
+  faqs,
+  rankingSlugs,
+  reviewOverrides,
+  roundupMeta,
+} from "@/data/roundup-2026";
+import {
   breadcrumbSchema,
   faqSchema,
   itemListSchema,
@@ -29,52 +36,9 @@ export const metadata: Metadata = {
       "Compare the best AI SEO tools for content writing, keyword research, optimization, technical SEO, and growth in 2026.",
     url: `${siteDetails.siteUrl}/best-ai-seo-tools-2026`,
     type: "article",
+    modifiedTime: `${roundupMeta.lastUpdated}T00:00:00.000Z`,
   },
 };
-
-const rankingSlugs = [
-  "semrush",
-  "ahrefs",
-  "surfer-seo",
-  "frase",
-  "neuronwriter",
-  "se-ranking",
-  "writesonic",
-  "lowfruits",
-  "clearscope",
-  "scalenut",
-];
-
-const awards = [
-  { label: "Best Overall", slug: "semrush" },
-  { label: "Best for Content Optimization", slug: "surfer-seo" },
-  { label: "Best for Keyword Research", slug: "ahrefs" },
-  { label: "Best for Agencies", slug: "semrush" },
-  { label: "Best for Small Businesses", slug: "neuronwriter" },
-];
-
-const faqs = [
-  {
-    question: "What are AI SEO tools?",
-    answer:
-      "AI SEO tools use machine learning and automation to help with keyword research, content briefs, on-page optimization, technical audits, and rank tracking — often faster than manual workflows alone.",
-  },
-  {
-    question: "Which AI SEO tool is best in 2026?",
-    answer:
-      "Semrush is the strongest all-around pick for most teams. For content optimization specifically, Surfer SEO and NeuronWriter are excellent. For keyword opportunities on a budget, LowFruits stands out.",
-  },
-  {
-    question: "Are free AI SEO tools enough?",
-    answer:
-      "Free tools are great for testing workflows, but serious SEO usually needs paid data depth, crawl limits, and collaboration features. Start free, then upgrade when the workflow proves valuable.",
-  },
-  {
-    question: "Do I need both a research tool and a content optimizer?",
-    answer:
-      "Often yes. Keyword research tools find opportunities; content optimizers help you write pages that match search intent and competing SERP patterns. Many teams pair Semrush/Ahrefs with Surfer, Frase, or NeuronWriter.",
-  },
-];
 
 export default function BestAiSeoTools2026Page() {
   const rankedTools = rankingSlugs
@@ -95,10 +59,9 @@ export default function BestAiSeoTools2026Page() {
         <h1 className="text-4xl md:text-5xl font-bold mb-4">
           Best AI SEO Tools in 2026: 10 Tools Compared
         </h1>
-        <p className="text-foreground-accent text-lg mb-6">
-          Looking for the best AI SEO tools in 2026? This guide compares platforms
-          for content writing, keyword research, optimization, technical SEO, and
-          growth — so you can pick the right stack without wasting budget.
+        <p className="text-foreground-accent text-lg mb-3">{roundupMeta.intro}</p>
+        <p className="text-sm text-gray-500 mb-6">
+          Last updated: {roundupMeta.lastUpdated}
         </p>
 
         <AffiliateDisclosure className="mb-10" />
@@ -178,45 +141,200 @@ export default function BestAiSeoTools2026Page() {
           </div>
         </section>
 
+        <section
+          id="keyword-research"
+          className="mb-12 scroll-mt-28"
+        >
+          <h2 className="text-3xl font-bold mb-4">
+            Best for Keyword Research
+          </h2>
+          <p className="text-foreground-accent mb-4">
+            If discovery is the bottleneck, start with Ahrefs or Semrush for depth,
+            and add LowFruits when you need weak-SERP opportunities on newer sites.
+          </p>
+          <ul className="list-disc pl-5 space-y-2 text-foreground-accent">
+            <li>
+              <Link href="/tools/ahrefs" className="text-secondary hover:underline">
+                Ahrefs
+              </Link>{" "}
+              — strongest research UX for links and content gaps.
+            </li>
+            <li>
+              <Link href="/tools/semrush" className="text-secondary hover:underline">
+                Semrush
+              </Link>{" "}
+              — broader suite if research is only one part of your workflow.
+            </li>
+            <li>
+              <Link href="/tools/lowfruits" className="text-secondary hover:underline">
+                LowFruits
+              </Link>{" "}
+              — specialist for low-competition wins.
+            </li>
+          </ul>
+        </section>
+
+        <section
+          id="content-optimization"
+          className="mb-12 scroll-mt-28"
+        >
+          <h2 className="text-3xl font-bold mb-4">
+            Best for Content Optimization
+          </h2>
+          <p className="text-foreground-accent mb-4">
+            For SERP-aligned writing, Surfer leads on polish; Frase wins on brief
+            speed; NeuronWriter wins on price.
+          </p>
+          <ul className="list-disc pl-5 space-y-2 text-foreground-accent">
+            <li>
+              <Link
+                href="/tools/surfer-seo"
+                className="text-secondary hover:underline"
+              >
+                Surfer SEO
+              </Link>{" "}
+              — best overall optimizer for scaling content teams.
+            </li>
+            <li>
+              <Link href="/tools/frase" className="text-secondary hover:underline">
+                Frase
+              </Link>{" "}
+              — research-to-brief workflow at a mid-market price.
+            </li>
+            <li>
+              <Link
+                href="/tools/neuronwriter"
+                className="text-secondary hover:underline"
+              >
+                NeuronWriter
+              </Link>{" "}
+              — best budget NLP scoring option.
+            </li>
+          </ul>
+        </section>
+
+        <section
+          id="free-and-budget"
+          className="mb-12 scroll-mt-28"
+        >
+          <h2 className="text-3xl font-bold mb-4">
+            Best Free and Budget AI SEO Tools
+          </h2>
+          <p className="text-foreground-accent mb-4">
+            Start cheap, prove the workflow, then upgrade. These options give the
+            most leverage before you pay suite prices.
+          </p>
+          <ul className="list-disc pl-5 space-y-2 text-foreground-accent">
+            <li>
+              <Link
+                href="/tools/neuronwriter"
+                className="text-secondary hover:underline"
+              >
+                NeuronWriter
+              </Link>{" "}
+              — affordable paid optimizer with strong scoring.
+            </li>
+            <li>
+              <Link
+                href="/tools/lowfruits"
+                className="text-secondary hover:underline"
+              >
+                LowFruits
+              </Link>{" "}
+              — budget keyword opportunity finder.
+            </li>
+            <li>
+              <Link
+                href="/tools/rank-math"
+                className="text-secondary hover:underline"
+              >
+                Rank Math
+              </Link>{" "}
+              — generous free WordPress SEO plugin with AI helpers.
+            </li>
+          </ul>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-3xl font-bold mb-4">How We Ranked</h2>
+          <ol className="list-decimal pl-5 space-y-3 text-foreground-accent">
+            {roundupMeta.rankingCriteria.map((criterion) => (
+              <li key={criterion}>{criterion}</li>
+            ))}
+          </ol>
+        </section>
+
         <section className="mb-12">
           <h2 className="text-3xl font-bold mb-6">Tool Reviews</h2>
           <div className="space-y-8">
-            {rankedTools.map((tool, index) => (
-              <div
-                key={tool.slug}
-                className="bg-white rounded-xl border border-gray-200 p-6"
-              >
-                <h3 className="text-2xl font-bold mb-2">
-                  {index + 1}. {tool.name}
-                </h3>
-                <p className="text-foreground-accent mb-4">
-                  {tool.longDescription || tool.description}
-                </p>
-                <p className="mb-2">
-                  <span className="font-semibold">Pricing:</span> {tool.pricing}
-                </p>
-                <p className="mb-4">
-                  <span className="font-semibold">Best for:</span>{" "}
-                  {tool.bestFor.join(", ")}
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <Link
-                    href={`/tools/${tool.slug}`}
-                    className="text-black bg-primary hover:bg-primary-accent px-5 py-2 rounded-full transition-colors"
-                  >
-                    Full review
-                  </Link>
-                  <a
-                    href={tool.affiliateUrl || tool.websiteUrl}
-                    target="_blank"
-                    rel="nofollow sponsored noopener"
-                    className="bg-hero-background hover:bg-gray-200 px-5 py-2 rounded-full transition-colors"
-                  >
-                    Visit website
-                  </a>
+            {rankedTools.map((tool, index) => {
+              const override = reviewOverrides[tool.slug];
+              return (
+                <div
+                  key={tool.slug}
+                  className="bg-white rounded-xl border border-gray-200 p-6"
+                >
+                  <h3 className="text-2xl font-bold mb-2">
+                    {index + 1}. {tool.name}
+                  </h3>
+                  <p className="text-foreground-accent mb-4">
+                    {override?.verdict ||
+                      tool.longDescription ||
+                      tool.description}
+                  </p>
+                  {override && (
+                    <div className="space-y-2 mb-4 text-foreground-accent">
+                      <p>
+                        <span className="font-semibold text-foreground">
+                          Who it&apos;s for:
+                        </span>{" "}
+                        {override.whoItsFor}
+                      </p>
+                      <p>
+                        <span className="font-semibold text-foreground">
+                          Who should skip:
+                        </span>{" "}
+                        {override.whoShouldSkip}
+                      </p>
+                      <p>
+                        <span className="font-semibold text-foreground">
+                          Pricing:
+                        </span>{" "}
+                        {override.pricingNote}
+                      </p>
+                    </div>
+                  )}
+                  {!override && (
+                    <>
+                      <p className="mb-2">
+                        <span className="font-semibold">Pricing:</span>{" "}
+                        {tool.pricing}
+                      </p>
+                      <p className="mb-4">
+                        <span className="font-semibold">Best for:</span>{" "}
+                        {tool.bestFor.join(", ")}
+                      </p>
+                    </>
+                  )}
+                  <div className="flex flex-wrap gap-3">
+                    <Link
+                      href={`/tools/${tool.slug}`}
+                      className="text-black bg-primary hover:bg-primary-accent px-5 py-2 rounded-full transition-colors"
+                    >
+                      Full review
+                    </Link>
+                    <a
+                      href={tool.affiliateUrl || tool.websiteUrl}
+                      target="_blank"
+                      rel="nofollow sponsored noopener"
+                      className="bg-hero-background hover:bg-gray-200 px-5 py-2 rounded-full transition-colors"
+                    >
+                      Visit website
+                    </a>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -255,10 +373,7 @@ export default function BestAiSeoTools2026Page() {
           <h2 className="text-3xl font-bold mb-6">FAQ</h2>
           <div className="space-y-5">
             {faqs.map((faq) => (
-              <div
-                key={faq.question}
-                className="border-b border-gray-200 pb-5"
-              >
+              <div key={faq.question} className="border-b border-gray-200 pb-5">
                 <h3 className="text-xl font-semibold mb-2">{faq.question}</h3>
                 <p className="text-foreground-accent">{faq.answer}</p>
               </div>
@@ -266,14 +381,49 @@ export default function BestAiSeoTools2026Page() {
           </div>
         </section>
 
-        <p className="text-foreground-accent mb-8">
-          Browse the full{" "}
-          <Link href="/tools" className="text-secondary hover:underline">
-            AI SEO tools directory
-          </Link>{" "}
-          for more options, or jump into detailed reviews for each platform.
-          We currently track {tools.length} tools and growing.
-        </p>
+        <section className="mb-12">
+          <h2 className="text-3xl font-bold mb-4">Related Links</h2>
+          <ul className="space-y-2 text-foreground-accent">
+            <li>
+              <Link href="/tools" className="text-secondary hover:underline">
+                Full AI SEO tools directory
+              </Link>{" "}
+              ({tools.length} tools)
+            </li>
+            <li>
+              <Link
+                href="/free/seo-brief-generator"
+                className="text-secondary hover:underline"
+              >
+                Free SEO Brief Generator
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/tools/semrush"
+                className="text-secondary hover:underline"
+              >
+                Semrush review
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/tools/surfer-seo"
+                className="text-secondary hover:underline"
+              >
+                Surfer SEO review
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/tools/neuronwriter"
+                className="text-secondary hover:underline"
+              >
+                NeuronWriter review
+              </Link>
+            </li>
+          </ul>
+        </section>
 
         <AffiliateDisclosure className="mb-8" />
       </article>
