@@ -14,7 +14,11 @@ import {
   tools,
 } from "@/data/tools";
 import { siteDetails } from "@/data/siteDetails";
-import { breadcrumbSchema, softwareAppSchema } from "@/lib/schema";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  softwareAppSchema,
+} from "@/lib/schema";
 
 type Props = {
   params: { slug: string };
@@ -65,6 +69,7 @@ export default function ToolDetailPage({ params }: Props) {
         ])}
       />
       <JsonLd data={softwareAppSchema(tool)} />
+      {tool.faq && tool.faq.length > 0 && <JsonLd data={faqSchema(tool.faq)} />}
       <div className="max-w-4xl mx-auto">
         <p className="text-sm text-foreground-accent mb-4">
           <Link href="/tools" className="hover:text-foreground">
@@ -79,6 +84,11 @@ export default function ToolDetailPage({ params }: Props) {
               <p className="text-secondary font-semibold mb-2">{tool.category}</p>
               <h1 className="text-4xl md:text-5xl font-bold mb-3">{tool.name}</h1>
               <p className="text-foreground-accent text-lg">{tool.description}</p>
+              {tool.lastVerified && (
+                <p className="text-sm text-gray-500 mt-3">
+                  Last verified: {tool.lastVerified}
+                </p>
+              )}
             </div>
             <div className="flex items-center gap-2 shrink-0 bg-hero-background px-4 py-2 rounded-full">
               <BsStarFill className="text-primary" />
@@ -124,6 +134,20 @@ export default function ToolDetailPage({ params }: Props) {
             ))}
           </ul>
         </section>
+
+        {tool.whoShouldSkip && tool.whoShouldSkip.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-3xl font-bold mb-4">Who Should Skip</h2>
+            <ul className="space-y-3">
+              {tool.whoShouldSkip.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <BsXCircle className="h-5 w-5 text-red-400 mt-0.5 shrink-0" />
+                  <span className="text-foreground-accent">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="mb-12">
           <h2 className="text-3xl font-bold mb-4">Key Features</h2>
@@ -180,12 +204,27 @@ export default function ToolDetailPage({ params }: Props) {
         <section className="mb-12">
           <h2 className="text-3xl font-bold mb-4">My Take</h2>
           <p className="text-foreground-accent leading-relaxed">
-            {tool.name} is a solid pick if you need {tool.bestFor[0]?.toLowerCase() || "SEO support"}.
-            It stands out for {tool.features[0]?.toLowerCase() || "its core features"}, but you should
-            weigh the pricing and limitations before committing. Compare it with the alternatives
-            below if you want a better fit for your budget or workflow.
+            {tool.verdict ||
+              `${tool.name} is a solid pick if you need ${tool.bestFor[0]?.toLowerCase() || "SEO support"}. It stands out for ${tool.features[0]?.toLowerCase() || "its core features"}, but you should weigh the pricing and limitations before committing. Compare it with the alternatives below if you want a better fit for your budget or workflow.`}
           </p>
         </section>
+
+        {tool.faq && tool.faq.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-3xl font-bold mb-6">FAQ</h2>
+            <div className="space-y-5">
+              {tool.faq.map((item) => (
+                <div
+                  key={item.question}
+                  className="border-b border-gray-200 pb-5"
+                >
+                  <h3 className="text-xl font-semibold mb-2">{item.question}</h3>
+                  <p className="text-foreground-accent">{item.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {alternatives.length > 0 && (
           <section className="mb-12">
@@ -198,10 +237,38 @@ export default function ToolDetailPage({ params }: Props) {
           </section>
         )}
 
+        <section className="mb-12">
+          <h2 className="text-3xl font-bold mb-4">Related</h2>
+          <ul className="space-y-2 text-foreground-accent">
+            <li>
+              <Link
+                href="/best-ai-seo-tools-2026"
+                className="text-secondary hover:underline"
+              >
+                Best AI SEO Tools 2026
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/free/seo-brief-generator"
+                className="text-secondary hover:underline"
+              >
+                Free SEO Brief Generator
+              </Link>
+            </li>
+            <li>
+              <Link href="/tools" className="text-secondary hover:underline">
+                All tools in the directory
+              </Link>
+            </li>
+          </ul>
+        </section>
+
         <section className="mb-12 bg-hero-background rounded-xl p-6 md:p-8 text-center">
           <h2 className="text-2xl font-bold mb-3">Ready to try {tool.name}?</h2>
           <p className="text-foreground-accent mb-6">
-            Visit the official site to check current pricing, features, and trial options.
+            Visit the official site to check current pricing, features, and trial
+            options.
           </p>
           <a
             href={visitUrl}

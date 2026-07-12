@@ -15,6 +15,10 @@ export type Tool = {
   cons: string[];
   alternatives?: string[];
   featured?: boolean;
+  lastVerified?: string;
+  verdict?: string;
+  whoShouldSkip?: string[];
+  faq?: { question: string; answer: string }[];
 };
 
 export const categories = [
@@ -61,6 +65,25 @@ export const tools: Tool[] = [
     ],
     alternatives: ["ahrefs", "se-ranking", "lowfruits"],
     featured: true,
+    lastVerified: "2026-07-12",
+    verdict:
+      "Semrush is the best default all-in-one for teams that need research, audits, tracking, and competitive intel in one login — worth the price if you actually use the suite weekly.",
+    whoShouldSkip: [
+      "Solo creators who only need a content optimizer",
+      "Budgets that cannot sustain ~$140+/mo after trial",
+    ],
+    faq: [
+      {
+        question: "Is Semrush worth it in 2026?",
+        answer:
+          "Yes if you need more than one SEO job done well. If you only write and optimize posts, a cheaper optimizer plus a lighter research tool may be enough.",
+      },
+      {
+        question: "Does Semrush have a free trial?",
+        answer:
+          "Yes — Semrush typically offers a free trial. Confirm current terms and credit limits on the official site before relying on it.",
+      },
+    ],
   },
   {
     name: "Ahrefs",
@@ -96,6 +119,25 @@ export const tools: Tool[] = [
     ],
     alternatives: ["semrush", "se-ranking", "lowfruits"],
     featured: true,
+    lastVerified: "2026-07-12",
+    verdict:
+      "Ahrefs remains the clearest pick when backlink quality and content research matter more than owning every marketing module.",
+    whoShouldSkip: [
+      "Buyers who require a classic free trial before purchase",
+      "Teams that want ads, social, and SEO in one Semrush-style suite",
+    ],
+    faq: [
+      {
+        question: "Is Ahrefs better than Semrush?",
+        answer:
+          "For backlinks and content explorer workflows, often yes. For broader marketing/SEO coverage and trial access, Semrush is usually easier to adopt.",
+      },
+      {
+        question: "Does Ahrefs offer a free trial?",
+        answer:
+          "Paid Ahrefs plans generally do not include a traditional free trial. Check current offers on Ahrefs.com before buying.",
+      },
+    ],
   },
   {
     name: "Surfer SEO",
@@ -131,6 +173,25 @@ export const tools: Tool[] = [
     ],
     alternatives: ["frase", "neuronwriter", "clearscope"],
     featured: true,
+    lastVerified: "2026-07-12",
+    verdict:
+      "Surfer is the strongest content optimization workflow for teams that publish often and want SERP-based scores without building every brief by hand.",
+    whoShouldSkip: [
+      "Users who only need keyword databases or technical crawls",
+      "Writers who dislike score-driven editing and prefer pure editorial judgment",
+    ],
+    faq: [
+      {
+        question: "Is Surfer SEO good for beginners?",
+        answer:
+          "Yes for on-page content work — the scoring model is easy to follow. Pair it with a research tool if you still need keyword discovery.",
+      },
+      {
+        question: "Surfer vs NeuronWriter?",
+        answer:
+          "Surfer is more polished and usually better for larger content teams. NeuronWriter wins when budget is the constraint.",
+      },
+    ],
   },
   {
     name: "Frase",
@@ -166,6 +227,25 @@ export const tools: Tool[] = [
     ],
     alternatives: ["surfer-seo", "neuronwriter", "scalenut"],
     featured: true,
+    lastVerified: "2026-07-12",
+    verdict:
+      "Frase is the best mid-price path from SERP research to briefs; treat AI drafts as starting points, not finished articles.",
+    whoShouldSkip: [
+      "Teams needing enterprise rank tracking and backlink suites",
+      "Editors who want Clearscope-level polish and are willing to pay for it",
+    ],
+    faq: [
+      {
+        question: "Is Frase good for content briefs?",
+        answer:
+          "Yes — brief generation and SERP research are Frase’s strongest use cases, especially for agencies producing many outlines.",
+      },
+      {
+        question: "Frase vs Surfer?",
+        answer:
+          "Frase usually costs less and is strong on briefs. Surfer typically feels stronger as a dedicated optimization editor for scaled publishing.",
+      },
+    ],
   },
   {
     name: "NeuronWriter",
@@ -201,6 +281,25 @@ export const tools: Tool[] = [
     ],
     alternatives: ["surfer-seo", "frase", "scalenut"],
     featured: true,
+    lastVerified: "2026-07-12",
+    verdict:
+      "NeuronWriter is the best budget content optimizer on this list — NLP scoring and internal linking ideas without premium-suite pricing.",
+    whoShouldSkip: [
+      "Enterprise editorial teams that need inventory reporting and polished collaboration",
+      "Buyers who prioritize brand polish over price-to-feature ratio",
+    ],
+    faq: [
+      {
+        question: "Is NeuronWriter a good Surfer alternative?",
+        answer:
+          "For many freelancers and small teams, yes. You trade some UX polish for a much lower monthly cost.",
+      },
+      {
+        question: "Does NeuronWriter include AI writing?",
+        answer:
+          "Yes — it includes AI writing support alongside NLP recommendations. Always edit outputs before publishing.",
+      },
+    ],
   },
   {
     name: "Clearscope",
