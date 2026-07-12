@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     canonical: `${siteDetails.siteUrl}/free/seo-brief-generator`,
   },
   openGraph: {
-    title: "Free AI SEO Brief Generator | AISEO Tools",
+    title: "Free AI SEO Brief Generator | SEOStackPick",
     description:
       "Generate an SEO content brief from any keyword — search intent, titles, outlines, FAQs, and meta tags. Free, no signup required.",
     url: `${siteDetails.siteUrl}/free/seo-brief-generator`,

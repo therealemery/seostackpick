@@ -32,7 +32,7 @@ export const footerDetails: {
       url: "/terms",
     },
   ],
-  email: "hello@aiseotools.com",
+  email: "hello@seostackpick.com",
   telephone: "",
   socials: {
     twitter: "https://twitter.com/",

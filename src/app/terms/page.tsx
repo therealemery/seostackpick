@@ -75,10 +75,10 @@ export default function TermsPage() {
           <p>
             Questions about these terms? Email{" "}
             <a
-              href="mailto:hello@aiseotools.com"
+              href="mailto:hello@seostackpick.com"
               className="text-secondary hover:underline"
             >
-              hello@aiseotools.com
+              hello@seostackpick.com
             </a>
             .
           </p>
