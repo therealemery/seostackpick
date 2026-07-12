@@ -7,12 +7,14 @@ import Container from "@/components/Container";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import ToolCard from "@/components/ToolCard";
 import CTA from "@/components/CTA";
+import JsonLd from "@/components/JsonLd";
 import {
   getAlternativeTools,
   getToolBySlug,
   tools,
 } from "@/data/tools";
 import { siteDetails } from "@/data/siteDetails";
+import { breadcrumbSchema, softwareAppSchema } from "@/lib/schema";
 
 type Props = {
   params: { slug: string };
@@ -55,6 +57,14 @@ export default function ToolDetailPage({ params }: Props) {
 
   return (
     <Container className="pt-28 md:pt-36 pb-10">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Tools", url: "/tools" },
+          { name: tool.name, url: `/tools/${tool.slug}` },
+        ])}
+      />
+      <JsonLd data={softwareAppSchema(tool)} />
       <div className="max-w-4xl mx-auto">
         <p className="text-sm text-foreground-accent mb-4">
           <Link href="/tools" className="hover:text-foreground">

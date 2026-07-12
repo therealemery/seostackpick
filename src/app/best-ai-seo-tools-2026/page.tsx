@@ -5,8 +5,14 @@ import { BsStarFill } from "react-icons/bs";
 import Container from "@/components/Container";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import CTA from "@/components/CTA";
+import JsonLd from "@/components/JsonLd";
 import { getToolBySlug, tools } from "@/data/tools";
 import { siteDetails } from "@/data/siteDetails";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  itemListSchema,
+} from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: {
@@ -77,6 +83,14 @@ export default function BestAiSeoTools2026Page() {
 
   return (
     <Container className="pt-28 md:pt-36 pb-10">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Best AI SEO Tools 2026", url: "/best-ai-seo-tools-2026" },
+        ])}
+      />
+      <JsonLd data={itemListSchema(rankedTools)} />
+      <JsonLd data={faqSchema(faqs)} />
       <article className="max-w-4xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-bold mb-4">
           Best AI SEO Tools in 2026: 10 Tools Compared
