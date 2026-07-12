@@ -1,42 +1,50 @@
 import Hero from "@/components/Hero";
-import Testimonials from "@/components/Testimonials";
-import Pricing from "@/components/Pricing/Pricing";
-import FAQ from "@/components/FAQ";
-import Logos from "@/components/Logos";
-import Benefits from "@/components/Benefits/Benefits";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
-import Stats from "@/components/Stats";
+import Categories from "@/components/Categories";
+import ContentGuides from "@/components/ContentGuides";
+import ToolCard from "@/components/ToolCard";
 import CTA from "@/components/CTA";
+import AffiliateDisclosure from "@/components/AffiliateDisclosure";
+import { getFeaturedTools } from "@/data/tools";
 
 const HomePage: React.FC = () => {
+  const featuredTools = getFeaturedTools().slice(0, 8);
+
   return (
     <>
       <Hero />
-      <Logos />
       <Container>
-        <Benefits />
-
         <Section
-          id="pricing"
-          title="Pricing"
-          description="Simple, transparent pricing. No surprises."
+          id="categories"
+          title="Browse by Category"
+          description="Explore AI SEO tools by the job you need done."
         >
-          <Pricing />
+          <Categories />
         </Section>
 
         <Section
-          id="testimonials"
-          title="What Our Clients Say"
-          description="Hear from those who have partnered with us."
+          id="featured-tools"
+          title="Featured AI SEO Tools"
+          description="Hand-picked platforms for content, research, optimization, and growth."
         >
-          <Testimonials />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredTools.map((tool) => (
+              <ToolCard key={tool.slug} tool={tool} />
+            ))}
+          </div>
         </Section>
 
-        <FAQ />
+        <Section
+          id="guides"
+          title="Content Guides"
+          description="In-depth roundups and comparisons to help you choose faster."
+        >
+          <ContentGuides />
+        </Section>
 
-        <Stats />
-        
+        <AffiliateDisclosure className="mb-8" />
+
         <CTA />
       </Container>
     </>

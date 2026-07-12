@@ -1,5 +1,13 @@
 export const heroDetails = {
-    heading: 'Smart, Secure, Simple Financial Management',
-    subheading: 'From effortless budgeting to real-time investment insights, Finwise puts you in control of your money like never before',
-    centerImageSrc: '/images/hero-mockup.webp',
-}
+  heading: "Find the Best AI SEO Tools for 2026",
+  subheading:
+    "Compare AI SEO tools for content writing, keyword research, optimization, rank tracking, and growth.",
+  primaryCta: {
+    text: "Browse AI SEO Tools",
+    url: "/tools",
+  },
+  secondaryCta: {
+    text: "Try Free SEO Brief Generator",
+    url: "/free/seo-brief-generator",
+  },
+};

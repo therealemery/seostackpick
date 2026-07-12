@@ -1,6 +1,17 @@
 export const ctaDetails = {
-    heading: 'Join Over 1 Million Users To Transform Your Finances',
-    subheading: 'Your journey to financial freedom starts here. Download Finwise today and take the first step towards a brighter financial future!',
-    appStoreUrl: '#',
-    googlePlayUrl: '#'
-}
+  heading: "Generate Your Free AI SEO Content Brief",
+  subheading:
+    "Enter a keyword and get search intent, titles, outlines, FAQs, and meta tags in seconds — no signup required.",
+  primaryCta: {
+    text: "Try Free SEO Brief Generator",
+    url: "/free/seo-brief-generator",
+  },
+  secondaryCta: {
+    text: "Browse Tools",
+    url: "/tools",
+  },
+  // Kept for unused template store buttons so the project still type-checks
+  appStoreUrl: "/free/seo-brief-generator",
+  googlePlayUrl: "/tools",
+};
+

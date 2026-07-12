@@ -12,12 +12,20 @@ const manrope = Manrope({ subsets: ['latin'] });
 const sourceSans = Source_Sans_3({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: siteDetails.metadata.title,
+  metadataBase: new URL(siteDetails.siteUrl),
+  title: {
+    default: siteDetails.metadata.title,
+    template: `%s | ${siteDetails.siteName}`,
+  },
   description: siteDetails.metadata.description,
+  alternates: {
+    canonical: siteDetails.siteUrl,
+  },
   openGraph: {
     title: siteDetails.metadata.title,
     description: siteDetails.metadata.description,
     url: siteDetails.siteUrl,
+    siteName: siteDetails.siteName,
     type: 'website',
     images: [
       {
